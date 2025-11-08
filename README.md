@@ -251,8 +251,8 @@ Each run creates `out_speed/<timestamp>/`:
 **Plots**
 
 <p align="center">
-  <img src="Images/Classifier/Train.Valid_Loss.png" alt="Train vs Valid Loss & Validation Acc" width="49%"/>
-  <img src="Images/Classifier/Confusion%20Matrix.png" alt="Confusion Matrix & Per-class Acc (TEST)" width="49%"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Plot%20and%20confusion%20matrix/Train.Valid_Loss.png" alt="Train vs Valid Loss & Validation Acc" width="49%"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Plot%20and%20confusion%20matrix/Confusion%20Matrix.png" alt="Confusion Matrix & Per-class Acc (TEST)" width="49%"/>
 </p>
 
 **Reproduce (outline)**
