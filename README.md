@@ -173,7 +173,7 @@ python src/safety_ttc_eval.py
 ## Notebooks
 
 **Training (Weather Classifier) — Open in Colab**
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](COLAB_TRAIN_URL)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1_trueFPi26dT0AfolbYrgGdKtMiifyn4?authuser=3#scrollTo=T144LvrauEyK)
 → A notebook to train the ResNet‑18 weather classifier on four classes (SunnyDry, RainyWet, SnowyIcy, DustyDry). Exports `best.pt` for `weather_runtime.py`.
 
 **Runtime Demo (Optional) — Open in Colab**
