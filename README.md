@@ -1,11 +1,12 @@
-# Real‑time Collision Avoidance Smart System (Open‑Pit Mining)
+````markdown
+# Real-time Collision Avoidance Smart System (Open-Pit Mining)
 
 <p align="center">
-  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Good%20frame/frame_1757527038_000595.png?raw=true" width="820"/>
+  <img src="Images/Good%20frame/frame_1757527038_000595.png" width="820" alt="System preview frame"/>
 </p>
 
 <p align="center">
-  <b>Safety‑zone detection • TTC/THW • Weather‑aware braking • CARLA 0.10.0 (UE5.5)</b>
+  <b>Safety-zone detection • TTC/THW • Weather-aware braking • CARLA 0.10.0 (UE5.5)</b>
 </p>
 
 ---
@@ -17,63 +18,53 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Table of Contents
-
-* [Overview](#overview)
-* [Key Features](#key-features)
-* [Architecture](#architecture)
-* [Repository Structure](#repository-structure)
-* [Quick Start](#quick-start)
-* [Controls & Shortcuts](#controls--shortcuts)
-* [Configuration](#configuration)
-* [Results & Media](#results--media)
-* [Data & Logging](#data--logging)
-* [Road Weather Classifier](#road-weather-classifier)
-* [FAQ](#faq)
-* [Citations & References](#citations--references)
-* [Contributing](#contributing)
-* [License](#license)
-* [Acknowledgements](#acknowledgements)
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Architecture](#architecture)
+- [Repository Structure](#repository-structure)
+- [Quick Start](#quick-start)
+- [Controls & Shortcuts](#controls--shortcuts)
+- [Configuration](#configuration)
+- [Results & Media](#results--media)
+- [Data & Logging](#data--logging)
+- [Road Weather Classifier](#road-weather-classifier)
+- [FAQ](#faq)
+- [Citations & References](#citations--references)
+- [Contributing](#contributing)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
 
 ---
 
 ## Overview
+This repository contains my B.Sc. capstone project **“Real-time Collision Avoidance Smart System for Dump Trucks in Open-Pit Mines.”** It runs in **CARLA 0.10.0 (UE5.5)** on the **Mine_01** map and renders **dynamic yellow/red safety zones** over the road, estimates **distance, relative speed, TTC, THW**, and adjusts the split between zones using a **weather-aware braking model**. The pipeline logs rich CSV data, records annotated videos and charts, and supports both **online** and **offline** IPM-based distance estimation.
 
-This repository contains my B.Sc. capstone project **“Real‑time Collision Avoidance Smart System for Dump Trucks in Open‑Pit Mines.”** It runs in **CARLA 0.10.0 (UE5.5)** on the **Mine_01** map and renders **dynamic yellow/red safety zones** over the road, estimates **distance, relative speed, TTC, THW**, and adjusts the split between zones using a **weather‑aware braking model**. The pipeline logs rich CSV data, records annotated videos and charts, and supports both **online** and **offline** IPM‑based distance estimation.
-
-> **Why it matters:** mining trucks are heavy and blind‑spotted. This system gives an on‑screen “air‑bag early warning” by fusing multiple distance sources, smoothing with a Kalman filter, and scaling hazard zones by friction (dry / wet / snowy‑icy / dusty‑dry).
+> **Why it matters:** mining trucks are heavy and blind-spotted. This system gives an on-screen “air-bag early warning” by fusing multiple distance sources, smoothing with a Kalman filter, and scaling hazard zones by friction (dry / wet / snowy-icy / dusty-dry).
 
 ---
 
 ## Key Features
-
-* **Two‑band Safety Zones (Yellow/Red)**
-
-  * Horizontal split automatically adapts with speed & road friction.
-  * Road‑aware polygon hugs lane edges using the semantic mask.
-* **Multi‑source Distance Fusion (robust & range‑aware)**
-
-  * Depth (raw & segmented band median), **Ground‑Plane** (from camera pose), **Calibration‑corrected depth**, **IPM‑y / IPM‑h**, **2D IPM (online + offline)**, and **CurveFit(height)**.
-  * Confidence‑weighted blending + outlier trimming; **KF(d, v, a)** with RTS smoothing.
-* **Ego & Target Velocity**
-
-  * Ego from Δloc/Δt fused with **optical‑flow speed**; bias‑corrected.
-  * Relative speed from **Savitzky–Golay derivative** of fused distance.
-* **Weather‑Aware Braking Model**
-
-  * Friction μ per class: SunnyDry, RainyWet, SnowyIcy, DustyDry.
-  * Class from a lightweight CNN (PyTorch) via `WeatherRuntime` (auto + manual lock).
-* **Production‑style Telemetry**
-
-  * **CSV logs** for every frame, **per‑second summaries**, **Excel exports**.
-  * **Chart recorder** (distance/velocity/yaw multi‑panes) + saved collages.
-* **Usability**
-
-  * Live HUD with sparkline tiles, **video recording** of the annotated preview, 4‑click **ROI calibration** persisted to JSON/TXT.
+- **Two-band Safety Zones (Yellow/Red)**
+  - Horizontal split automatically adapts with speed & road friction.
+  - Road-aware polygon hugs lane edges using the semantic mask.
+- **Multi-source Distance Fusion (robust & range-aware)**
+  - Depth (raw & segmented band median), **Ground-Plane** (from camera pose), **Calibration-corrected depth**, **IPM-y / IPM-h**, **2D IPM (online + offline)**, and **CurveFit(height)**.
+  - Confidence-weighted blending + outlier trimming; **KF(d, v, a)** with RTS smoothing.
+- **Ego & Target Velocity**
+  - Ego from Δloc/Δt fused with **optical-flow speed**; bias-corrected.
+  - Relative speed from **Savitzky–Golay derivative** of fused distance.
+- **Weather-Aware Braking Model**
+  - Friction μ per class: SunnyDry, RainyWet, SnowyIcy, DustyDry.
+  - Class from a lightweight CNN (PyTorch) via `WeatherRuntime` (auto + manual lock).
+- **Production-style Telemetry**
+  - **CSV logs** for every frame, **per-second summaries**, **Excel exports**.
+  - **Chart recorder** (distance/velocity/yaw multi-panes) + saved collages.
+- **Usability**
+  - Live HUD with sparkline tiles, **video recording** of the annotated preview, 4-click **ROI calibration** persisted to JSON/TXT.
 
 ---
 
 ## Architecture
-
 ```mermaid
 flowchart LR
   A[CARLA 0.10.0 \n Mine_01] --> S1[RGB cam]
@@ -94,7 +85,7 @@ flowchart LR
   M1 --> O1
   O1 --> V1[HUD / Video]
   KF --> L[CSV logs / Charts]
-```
+````
 
 ---
 
@@ -103,32 +94,28 @@ flowchart LR
 ```
 .
 ├── src/
-│   ├── safety_ttc_eval.py         # Main end‑to‑end script (graphs, video, CSV)
-│   ├── weather_runtime.py         # CNN weather classifier (auto + manual)
-│   ├── data_collector.py          # Dataset utilities (optional)
-│   └── ipm_offline_coeffs.json    # (optional) offline IPM2D model
-├── docs/
-│   └── media/
-│       ├── SunnyDry_example.jpg
-│       ├── RainyWet_example.jpg
-│       ├── SnowyIcy_example.jpg
-│       ├── DustyDry_example.jpg
-│       ├── charts_all_long.png
-│       └── demo_full_run.mp4
-├── out_speed/                     # Auto‑created runs (CSV/MP4/charts)
+│   ├── safety_ttc_eval.py
+│   ├── weather_runtime.py
+│   ├── data_collector.py
+│   └── ipm_offline_coeffs.json
+├── Images/
+│   ├── Good frame/
+│   │   └── frame_1757527038_000595.png
+│   ├── Different_Weather/
+│   │   ├── SunnyDryMine_011755998776_000144_pred.jpg
+│   │   ├── RainyWetMine_011756115839_000042_pred.jpg
+│   │   ├── SnowyIcyMine_011756115539_000236_pred.jpg
+│   │   └── DustyDryMine_011756004580_000399_pred.jpg
+│   ├── Charts/
+│   │   └── charts_all_long.png
+│   └── Classifier/
+│       ├── Train.Valid_Loss.png
+│       └── Confusion Matrix.png
+├── out_speed/
 ├── requirements.txt
 ├── LICENSE
 └── README.md
 ```
-
-> **Tip:** copy your provided images/videos into `docs/media/` and update the links below. Suggested mappings:
->
-> * `SunnyDry_example.jpg` ← `SunnyDryMine_011755998776_000144_pred.jpg`
-> * `RainyWet_example.jpg` ← `RainyWetMine_011756115839_000042_pred.jpg`
-> * `SnowyIcy_example.jpg` ← `SnowyIcyMine_011756115539_000236_pred.jpg`
-> * `DustyDry_example.jpg` ← `DustyDryMine_011756004580_000399_pred.jpg`
-> * `charts_all_long.png`  ← exported long panel from a run
-> * `demo_full_run.mp4`    ← your presentation video
 
 ---
 
@@ -143,154 +130,153 @@ flowchart LR
 ### 2) Install
 
 ```bash
-# clone your repo
-git clone https://github.com/<USER>/<REPO>.git
-cd <REPO>
-
-# (recommended) create a venv, then
+git clone https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA.git
+cd Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA
 pip install -r requirements.txt
 ```
 
-**Minimal requirements.txt** (you can adjust versions to your environment):
+**Minimal requirements.txt**
 
 ```text
 carla~=0.10
 numpy>=1.26
 opencv-python>=4.8
 pandas>=2.0
-torch>=2.1; platform_system!="Darwin"  # optional but needed for WeatherRuntime
+torch>=2.1; platform_system!="Darwin"
 ```
 
 ### 3) Run CARLA & the system
 
 ```bash
-# 1) Start CARLA 0.10.0 server (default localhost:2000)
-# 2) Launch the main script
+# Start CARLA server (localhost:2000), then:
 python src/safety_ttc_eval.py
 ```
-
-The script loads **Mine_01**, spawns an ego dump truck and NPC trucks, attaches **RGB / Semantic / Depth** sensors, and opens a live preview with overlays, logs, and (optionally) chart recording.
 
 ---
 
 ## Controls & Shortcuts
 
-Inside the preview window:
-
 * `q` – quit
-* `v` – toggle video recording of the annotated preview (`out_speed/<run_tag>/out_annotated.mp4`)
-* `z` – record per‑chart videos (distance, speeds, yaw) in `charts/`
-* `g` – show/hide the live charts window
-* `t` – **box label mode**: Best / Compact / Full
-* `1..4` – **manual weather lock** (also enables/refreshes the auto‑weather; class mapping shown in HUD)
-* **4‑click** in **CAL mode** – save the road ROI (JSON/TXT). (Enable CAL via on‑screen toggle / small code flag.)
+* `v` – toggle annotated video recording (`out_speed/<run_tag>/out_annotated.mp4`)
+* `z` – record per-chart videos in `charts/`
+* `g` – show/hide charts window
+* `t` – box label mode: Best / Compact / Full
+* `1..4` – manual weather lock
+* **4-click** in **CAL mode** – save road ROI (JSON/TXT)
 
-> The **yellow/red** split is driven by `stopping_scale(v, weather)`; μ comes from the predicted weather class.
+> Yellow/Red split from `stopping_scale(v, weather)`; μ from the predicted class.
 
 ---
 
 ## Configuration
 
-Most runtime knobs live at the top of `src/safety_ttc_eval.py`. Important ones:
+Key params in `src/safety_ttc_eval.py`:
 
 * `MAP_NAME = "Mine_01"`
-* `CLASS_NAME = "DustyDry"` (initial; later auto‑overridden by `WeatherRuntime`)
+* `CLASS_NAME = "DustyDry"` (initial; auto-overridden)
 * `CAPTURE_FPS, W, H, FOV, DEPTH_FAR_M`
-* **Distance Fusion:** `USE_IPM_Y`, `USE_IPM_H`, `USE_CURVEFIT_H`, `OFFLINE_IPM`
-* **KF:** adaptive `Q` (via innovation EMA), `CLAMP_TTC_MAX`, `VREL_EPS`
-* **WeatherRuntime:** update the `weights_path` to your `best.pt`
+* Fusion toggles: `USE_IPM_Y`, `USE_IPM_H`, `USE_CURVEFIT_H`, `OFFLINE_IPM`
+* KF: adaptive `Q`, `CLAMP_TTC_MAX`, `VREL_EPS`
 
 ```python
-# WeatherRuntime weights path (update to your local path)
 weather = WeatherRuntime(
     class_order=("SunnyDry","DustyDry","SnowyIcy","RainyWet"),
     weights_path=r".../best.pt",
     device="cuda" or "cpu",
-    ...
 )
 ```
 
-Optional offline 2D‑IPM (for distance from y_bottom & box height): put `ipm_offline_coeffs.json` beside the scripts.
+Optional offline 2D-IPM: place `ipm_offline_coeffs.json` beside the scripts.
 
 ---
 
 ## Results & Media
 
 <p align="center">
-  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/SunnyDryMine_011755998776_000144_pred.jpg?raw=true" alt="SunnyDry overlay" width="45%"/>
-  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/RainyWetMine_011756115839_000042_pred.jpg?raw=true" alt="RainyWet overlay" width="45%"/>
+  <img src="Images/Different_Weather/SunnyDryMine_011755998776_000144_pred.jpg" alt="SunnyDry overlay" width="45%"/>
+  <img src="Images/Different_Weather/RainyWetMine_011756115839_000042_pred.jpg" alt="RainyWet overlay" width="45%"/>
 </p>
 <p align="center">
-  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/SnowyIcyMine_011756115539_000236_pred.jpg?raw=true" alt="SnowyIcy overlay" width="45%"/>
-  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/DustyDryMine_011756004580_000399_pred.jpg?raw=true"alt="DustyDry overlay" width="45%"/>
+  <img src="Images/Different_Weather/SnowyIcyMine_011756115539_000236_pred.jpg" alt="SnowyIcy overlay" width="45%"/>
+  <img src="Images/Different_Weather/DustyDryMine_011756004580_000399_pred.jpg" alt="DustyDry overlay" width="45%"/>
 </p>
 
-**Charts collage** (auto‑saved at end of a run):
+**Charts collage**
 
 <p align="center">
-  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Charts/charts_all_long.png" alt="Charts long" width="500"/>
+  <img src="Images/Charts/charts_all_long.png" alt="Charts long panel" width="600"/>
 </p>
-
-**Full‑run demo** (presentation video):
-
-> ▶️ `docs/media/demo_full_run.mp4`
-> *(replace this with a public link if you prefer)*
 
 ---
 
 ## Data & Logging
 
-Each run creates `out_speed/<timestamp>/` with:
+Each run creates `out_speed/<timestamp>/`:
 
-* `risk_log.csv` — per‑frame telemetry (time, weather, split ratio, box geometry, distances, ipm2d/conf, KF states, TTC/THW, yaw, …)
-* `weather_per_frame.csv`, `weather_per_second.csv`, `weather_summary.csv` — classifier logs
-* `charts/*.mp4` — distance/speed/yaw panel recordings (+ `*_final.png`, long panels)
-* `out_annotated.mp4` — video with overlays
-* `riskzone4_clicks.json|.txt` — saved 4‑point ROI for the road polygon
-
-> Use `pandas`/Excel to filter frames where `level == red` or `ttc_true_lt3s == 1` for incident mining.
+* `risk_log.csv` — per-frame telemetry (time, weather, split ratio, box geometry, fused distances, KF states, TTC/THW, yaw, …)
+* `weather_per_frame.csv`, `weather_per_second.csv`, `weather_summary.csv`
+* `charts/*.mp4`, `*_final.png`
+* `out_annotated.mp4`
+* `riskzone4_clicks.json|.txt` — saved 4-point ROI
 
 ---
 
 ## Road Weather Classifier
 
-`src/weather_runtime.py` wraps a small CNN (PyTorch) that predicts one of four classes:
+`src/weather_runtime.py` wraps a small CNN (PyTorch) predicting one of: **SunnyDry / RainyWet / SnowyIcy / DustyDry**.
 
-* **SunnyDry**, **RainyWet**, **SnowyIcy**, **DustyDry**
+**Performance**
 
-In our internal tests on Mine_01 frames, the model achieved **~97–99%** validation accuracy and **~95–97%** test accuracy (class balance controlled). The classifier is optional; you can also lock the class manually with keys `1..4`.
+* **Best Val Acc = 98.69% (epoch 30)**
+* **Test Acc = 98.31%** with per-class accuracies ≈98.2–98.4%.
 
-> Replace `weights_path` with your `best.pt`. When available, TTA and EMA smoothing are enabled for stability.
+**Model architecture & training (Colab)**
+
+* **Backbone:** `torchvision.models.resnet18`
+* **Head:** `nn.Linear(512, 4)` (4 classes)
+* **Input:** 224×224 RGB, ImageNet normalization
+* **Loss/Opt:** Cross-Entropy, AdamW/SGD + cosine/step LR, early stopping on val acc
+* **Env:** Google Colab GPU; mixed precision (optional)
+* **Splits:** class-balanced train/valid/test
+
+**Plots**
+
+<p align="center">
+  <img src="Images/Classifier/Train.Valid_Loss.png" alt="Train vs Valid Loss & Validation Acc" width="49%"/>
+  <img src="Images/Classifier/Confusion%20Matrix.png" alt="Confusion Matrix & Per-class Acc (TEST)" width="49%"/>
+</p>
+
+**Reproduce (outline)**
+
+```bash
+# dataset/{SunnyDry,RainyWet,SnowyIcy,DustyDry}/
+# train in Colab / local, export best.pt, set path in weather_runtime.py
+```
 
 ---
 
 ## FAQ
 
-**Q: Does the system require YOLO?**
-*A:* No. Vehicle boxes come from the **semantic segmentation** stream in CARLA. (YOLO was used in earlier experiments for real footage.)
+**Q:** Does the system require YOLO?
+**A:** Not for CARLA. Vehicle boxes come from the semantic stream. (YOLO was used in earlier real-footage tests.)
 
-**Q: How is TTC computed?**
-*A:* From the **KF‑smoothed distance** and a **robust derivative** (Savitzky–Golay). We also guard low closing speeds with `VREL_EPS` and clamp large TTCs for display.
+**Q:** How is TTC computed?
+**A:** From KF-smoothed distance + robust derivative (Savitzky–Golay), with guards on small |v_rel| and display clamp.
 
-**Q: Why multiple distance sources?**
-*A:* Each has a failure mode (e.g., depth noise near edges, GP invalid at shallow rays). Fusion + trimming + confidence weighting gives stable estimates across ranges.
+**Q:** Why multiple distance sources?
+**A:** Each fails somewhere; fusion + trimming + confidences gives stability.
 
-**Q: Can I run without the offline IPM JSON?**
-*A:* Yes. The script falls back to online IPM or the other sources.
-
-**Q: Where is the danger split coming from?**
-*A:* `stopping_scale(v, weather)` outputs a 0–1 factor using μ per weather; that fraction maps to a scanline `y_split` inside the road polygon (yellow above, red below).
+**Q:** Offline IPM JSON required?
+**A:** Optional; the script falls back to other sources.
 
 ---
 
 ## Citations & References
 
-* Dosovitskiy, A., et al. “**CARLA: An Open Urban Driving Simulator**,” CoRL, 2017.
-* Paszke, A., et al. “**PyTorch: An Imperative Style, High‑Performance Deep Learning Library**,” NeurIPS, 2019.
-* OpenCV Documentation.
-* TorchVision (ResNet‑18) — used in earlier classifier baselines.
-
-If you use this repo, please cite it as:
+* Dosovitskiy et al., **CARLA**, CoRL 2017
+* Paszke et al., **PyTorch**, NeurIPS 2019
+* OpenCV Documentation
+* TorchVision (ResNet-18)
 
 ```bibtex
 @misc{MalekiAbyaneh2025RCASS,
@@ -305,19 +291,17 @@ If you use this repo, please cite it as:
 
 ## Contributing
 
-Pull requests are welcome! For major changes, please open an issue to discuss what you’d like to change.
-
-1. Fork the repo
-2. Create a feature branch: `git checkout -b feature/your-idea`
-3. Commit: `git commit -m "Add your idea"`
-4. Push: `git push origin feature/your-idea`
+1. Fork
+2. `git checkout -b feature/your-idea`
+3. `git commit -m "Add your idea"`
+4. `git push origin feature/your-idea`
 5. Open a PR
 
 ---
 
 ## License
 
-This project is licensed under the **MIT License** — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE)
 
 ---
 
@@ -325,27 +309,10 @@ This project is licensed under the **MIT License** — see [LICENSE](LICENSE).
 
 * K. N. Toosi University of Technology (B.Sc. Project)
 * CARLA team & community
-* Everyone who helped test the Mine_01 scenarios
-
----
+* Friends who tested Mine_01 scenarios
 
 <details>
 <summary><b>خلاصه فارسی پروژه</b></summary>
-
-این پروژه یک سیستم «هوشمند جلوگیری از برخورد» برای دامپ‌تراک‌ها در معادن روباز است که در شبیه‌ساز CARLA اجرا می‌شود. سیستم، ناحیه‌های خطر (زرد/قرمز) را به‌صورت پویا رسم می‌کند، فاصله و سرعت نسبی را با ادغام چند منبع (Depth، IPM، Ground‑Plane و …) برآورد می‌کند، با فیلتر کالمن نرم می‌کند و با توجه به شرایط آب‌وهوا (خشک/خیس/برفی/گردوغبار) اندازه ناحیه‌ها را تنظیم می‌کند. لاگ‌های کامل CSV، نمودارها و ویدیوهای دارای حاشیه‌نویسی نیز ذخیره می‌شوند.
-
+این پروژه یک سیستم «هوشمند جلوگیری از برخورد» برای دامپ‌تراک‌ها در معادن روباز است که در CARLA اجرا می‌شود. سیستم، ناحیه‌های خطر (زرد/قرمز) را به‌صورت پویا رسم می‌کند، فاصله و سرعت نسبی را با ادغام چند منبع برآورد و با فیلتر کالمن نرم می‌کند، و اندازه ناحیه‌ها را بر اساس شرایط آب‌وهوا تنظیم می‌کند. لاگ CSV، نمودار و ویدئوی دارای حاشیه‌نویسی ذخیره می‌شود.
 </details>
-
----
-
-### TODO (nice‑to‑have)
-
-* [ ] Replace `docs/media/demo_full_run.mp4` with a public link (or a smaller GIF)
-* [ ] Add sample `ipm_offline_coeffs.json` (trim private data)
-* [ ] Provide a tiny test run (5–10 s) in `docs/media/`
-* [ ] Upload `requirements.txt` with pinned versions used for the defense
-* [ ] Add a minimal Jupyter notebook to visualize `risk_log.csv`
-
----
-
-> *Back to Top*: [▲](#realtime-collision-avoidance-smart-system-openpit-mining)
+```
