@@ -180,9 +180,6 @@ python src/safety_ttc_eval.py
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1DUlekbJCplkdsC7IawzCbixLMTazuSKN?authuser=2)
 → Lightweight demo: visualize hazard‑zone logic on sample frames and parse `risk_log.csv` (no CARLA server in Colab).
 
-> Replace `<COLAB_TRAIN_URL>` and `<COLAB_RUNTIME_URL>` with your notebook links. If your .ipynb files live in the repo, the Colab URL format is:
-> `https://colab.research.google.com/github/<USER>/<REPO>/blob/main/path/to/notebook.ipynb`
-
 ## Controls & Shortcuts
 
 * `q` – quit
