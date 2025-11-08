@@ -177,7 +177,7 @@ python src/safety_ttc_eval.py
 → A notebook to train the ResNet‑18 weather classifier on four classes (SunnyDry, RainyWet, SnowyIcy, DustyDry). Exports `best.pt` for `weather_runtime.py`.
 
 **Runtime Demo (Optional) — Open in Colab**
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](COLAB_RUNTIME_URL)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1DUlekbJCplkdsC7IawzCbixLMTazuSKN?authuser=2)
 → Lightweight demo: visualize hazard‑zone logic on sample frames and parse `risk_log.csv` (no CARLA server in Colab).
 
 > Replace `<COLAB_TRAIN_URL>` and `<COLAB_RUNTIME_URL>` with your notebook links. If your .ipynb files live in the repo, the Colab URL format is:
