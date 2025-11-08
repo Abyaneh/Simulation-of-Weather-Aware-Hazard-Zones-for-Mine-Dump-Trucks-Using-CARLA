@@ -83,24 +83,24 @@ This repository contains my B.Sc. capstone project **“Real-time Collision Avoi
 
 ```mermaid
 flowchart LR
-  A[CARLA 0.10.0<br/>Mine_01] --> S1[RGB cam]
-  A --> S2[Semantic seg]
-  A --> S3[Depth]
-  S1 --> P1[WeatherRuntime (CNN class probs)]
-  S2 --> P2[Road mask & vehicles]
-  S3 --> P3[Depth band stats]
-  S1 --> P4[Optical flow speed]
-  P2 --> P5[Vehicle boxes + splitting + smoothing]
-  P3 --> F1[Distance sources: depth_raw/cal, GP, IPM_y/h, IPM2D, poly_h]
+  A["CARLA 0.10.0<br/>Mine_01"] --> S1["RGB cam"]
+  A --> S2["Semantic seg"]
+  A --> S3["Depth"]
+  S1 --> P1["WeatherRuntime (CNN class probs)"]
+  S2 --> P2["Road mask & vehicles"]
+  S3 --> P3["Depth band stats"]
+  S1 --> P4["Optical flow speed"]
+  P2 --> P5["Vehicle boxes + splitting + smoothing"]
+  P3 --> F1["Distance sources: depth_raw/cal, GP, IPM_y/h, IPM2D, poly_h"]
   P5 --> F1
-  P4 --> F2[Ego speed fusion]
-  P1 --> Z1[Stop scale & zone split]
-  F1 --> KF[Kalman Filter (d,v,a) + RTS]
-  KF --> M1[Hazard metrics TTC/THW]
-  Z1 --> O1[Overlay yellow/red zones]
+  P4 --> F2["Ego speed fusion"]
+  P1 --> Z1["Stop scale & zone split"]
+  F1 --> KF["Kalman Filter (d,v,a) + RTS"]
+  KF --> M1["Hazard metrics TTC/THW"]
+  Z1 --> O1["Overlay yellow/red zones"]
   M1 --> O1
-  O1 --> V1[HUD / Video]
-  KF --> L[CSV logs / Charts]
+  O1 --> V1["HUD / Video"]
+  KF --> L["CSV logs / Charts"]
 ```
 
 ---
@@ -392,10 +392,10 @@ MIT — see [LICENSE](LICENSE)
 * CARLA team & community
 * Friends who tested Mine_01 scenarios
 
-
 <details>
 <summary><b>خلاصه فارسی پروژه</b></summary>
 این پروژه یک سیستم «هوشمند جلوگیری از برخورد» برای دامپ‌تراک‌ها در معادن روباز است که در CARLA اجرا می‌شود. سیستم، ناحیه‌های خطر (زرد/قرمز) را به‌صورت پویا رسم می‌کند، فاصله و سرعت نسبی را با ادغام چند منبع برآورد و با فیلتر کالمن نرم می‌کند، و اندازه ناحیه‌ها را بر اساس شرایط آب‌وهوا تنظیم می‌کند. لاگ CSV، نمودار و ویدئوی دارای حاشیه‌نویسی ذخیره می‌شود.
 </details>
+
 
 > *Back to Top*: [▲](#Real-time-Collision-Avoidance-Smart-System-Open-Pit-Mining)
