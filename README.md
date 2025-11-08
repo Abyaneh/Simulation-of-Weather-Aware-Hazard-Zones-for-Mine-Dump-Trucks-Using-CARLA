@@ -79,7 +79,7 @@ This repository contains my B.Sc. capstone project **“Real-time Collision Avoi
 
 ```mermaid
 flowchart LR
-  A[CARLA 0.10.0 | Mine_01] --> S1[RGB cam]
+  A[CARLA 0.10.0<br/>Mine_01] --> S1[RGB cam]
   A --> S2[Semantic seg]
   A --> S3[Depth]
   S1 --> P1[WeatherRuntime (CNN class probs)]
