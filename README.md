@@ -326,6 +326,11 @@ MIT — see [LICENSE](LICENSE)
 </details>
 
 --- 
-### TODO (nice‑to‑have) * [ ] Replace docs/media/demo_full_run.mp4 with a public link (or a smaller GIF) * [ ] Add sample ipm_offline_coeffs.json (trim private data) * [ ] Provide a tiny test run (5–10 s) in docs/media/ * [ ] Upload requirements.txt with pinned versions used for the defense * [ ] Add a minimal Jupyter notebook to visualize risk_log.csv 
+### TODO (nice‑to‑have) 
+* [ ] Replace docs/media/demo_full_run.mp4 with a public link (or a smaller GIF) 
+* [ ] Add sample ipm_offline_coeffs.json (trim private data) 
+* [ ] Provide a tiny test run (5–10 s) in docs/media/ 
+* [ ] Upload requirements.txt with pinned versions used for the defense 
+* [ ] Add a minimal Jupyter notebook to visualize risk_log.csv 
 --- 
 > *Back to Top*: [▲](#realtime-collision-avoidance-smart-system-openpit-mining)
