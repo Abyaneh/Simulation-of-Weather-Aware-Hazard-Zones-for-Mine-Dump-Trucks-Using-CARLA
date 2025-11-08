@@ -1,4 +1,3 @@
-````markdown
 # Real-time Collision Avoidance Smart System (Open-Pit Mining)
 
 <p align="center">
@@ -18,25 +17,27 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Table of Contents
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [Architecture](#architecture)
-- [Repository Structure](#repository-structure)
-- [Quick Start](#quick-start)
-- [Controls & Shortcuts](#controls--shortcuts)
-- [Configuration](#configuration)
-- [Results & Media](#results--media)
-- [Data & Logging](#data--logging)
-- [Road Weather Classifier](#road-weather-classifier)
-- [FAQ](#faq)
-- [Citations & References](#citations--references)
-- [Contributing](#contributing)
-- [License](#license)
-- [Acknowledgements](#acknowledgements)
+
+* [Overview](#overview)
+* [Key Features](#key-features)
+* [Architecture](#architecture)
+* [Repository Structure](#repository-structure)
+* [Quick Start](#quick-start)
+* [Controls & Shortcuts](#controls--shortcuts)
+* [Configuration](#configuration)
+* [Results & Media](#results--media)
+* [Data & Logging](#data--logging)
+* [Road Weather Classifier](#road-weather-classifier)
+* [FAQ](#faq)
+* [Citations & References](#citations--references)
+* [Contributing](#contributing)
+* [License](#license)
+* [Acknowledgements](#acknowledgements)
 
 ---
 
 ## Overview
+
 This repository contains my B.Sc. capstone project **“Real-time Collision Avoidance Smart System for Dump Trucks in Open-Pit Mines.”** It runs in **CARLA 0.10.0 (UE5.5)** on the **Mine_01** map and renders **dynamic yellow/red safety zones** over the road, estimates **distance, relative speed, TTC, THW**, and adjusts the split between zones using a **weather-aware braking model**. The pipeline logs rich CSV data, records annotated videos and charts, and supports both **online** and **offline** IPM-based distance estimation.
 
 > **Why it matters:** mining trucks are heavy and blind-spotted. This system gives an on-screen “air-bag early warning” by fusing multiple distance sources, smoothing with a Kalman filter, and scaling hazard zones by friction (dry / wet / snowy-icy / dusty-dry).
@@ -44,38 +45,46 @@ This repository contains my B.Sc. capstone project **“Real-time Collision Avoi
 ---
 
 ## Key Features
-- **Two-band Safety Zones (Yellow/Red)**
-  - Horizontal split automatically adapts with speed & road friction.
-  - Road-aware polygon hugs lane edges using the semantic mask.
-- **Multi-source Distance Fusion (robust & range-aware)**
-  - Depth (raw & segmented band median), **Ground-Plane** (from camera pose), **Calibration-corrected depth**, **IPM-y / IPM-h**, **2D IPM (online + offline)**, and **CurveFit(height)**.
-  - Confidence-weighted blending + outlier trimming; **KF(d, v, a)** with RTS smoothing.
-- **Ego & Target Velocity**
-  - Ego from Δloc/Δt fused with **optical-flow speed**; bias-corrected.
-  - Relative speed from **Savitzky–Golay derivative** of fused distance.
-- **Weather-Aware Braking Model**
-  - Friction μ per class: SunnyDry, RainyWet, SnowyIcy, DustyDry.
-  - Class from a lightweight CNN (PyTorch) via `WeatherRuntime` (auto + manual lock).
-- **Production-style Telemetry**
-  - **CSV logs** for every frame, **per-second summaries**, **Excel exports**.
-  - **Chart recorder** (distance/velocity/yaw multi-panes) + saved collages.
-- **Usability**
-  - Live HUD with sparkline tiles, **video recording** of the annotated preview, 4-click **ROI calibration** persisted to JSON/TXT.
+
+* **Two-band Safety Zones (Yellow/Red)**
+
+  * Horizontal split automatically adapts with speed & road friction.
+  * Road-aware polygon hugs lane edges using the semantic mask.
+* **Multi-source Distance Fusion (robust & range-aware)**
+
+  * Depth (raw & segmented band median), **Ground-Plane** (from camera pose), **Calibration-corrected depth**, **IPM-y / IPM-h**, **2D IPM (online + offline)**, and **CurveFit(height)**.
+  * Confidence-weighted blending + outlier trimming; **KF(d, v, a)** with RTS smoothing.
+* **Ego & Target Velocity**
+
+  * Ego from Δloc/Δt fused with **optical-flow speed**; bias-corrected.
+  * Relative speed from **Savitzky–Golay derivative** of fused distance.
+* **Weather-Aware Braking Model**
+
+  * Friction μ per class: SunnyDry, RainyWet, SnowyIcy, DustyDry.
+  * Class from a lightweight CNN (PyTorch) via `WeatherRuntime` (auto + manual lock).
+* **Production-style Telemetry**
+
+  * **CSV logs** for every frame, **per-second summaries**, **Excel exports**.
+  * **Chart recorder** (distance/velocity/yaw multi-panes) + saved collages.
+* **Usability**
+
+  * Live HUD with sparkline tiles, **video recording** of the annotated preview, 4-click **ROI calibration** persisted to JSON/TXT.
 
 ---
 
 ## Architecture
+
 ```mermaid
 flowchart LR
-  A[CARLA 0.10.0 \n Mine_01] --> S1[RGB cam]
+  A[CARLA 0.10.0 | Mine_01] --> S1[RGB cam]
   A --> S2[Semantic seg]
   A --> S3[Depth]
-  S1 --> P1[WeatherRuntime \n (CNN class probs)]
+  S1 --> P1[WeatherRuntime (CNN class probs)]
   S2 --> P2[Road mask & vehicles]
   S3 --> P3[Depth band stats]
   S1 --> P4[Optical flow speed]
-  P2 --> P5[Vehicle boxes \n + splitting + smoothing]
-  P3 --> F1[Distance sources: \n depth_raw/cal, GP, IPM_y/h, IPM2D, poly_h]
+  P2 --> P5[Vehicle boxes + splitting + smoothing]
+  P3 --> F1[Distance sources: depth_raw/cal, GP, IPM_y/h, IPM2D, poly_h]
   P5 --> F1
   P4 --> F2[Ego speed fusion]
   P1 --> Z1[Stop scale & zone split]
@@ -85,7 +94,7 @@ flowchart LR
   M1 --> O1
   O1 --> V1[HUD / Video]
   KF --> L[CSV logs / Charts]
-````
+```
 
 ---
 
@@ -315,4 +324,3 @@ MIT — see [LICENSE](LICENSE)
 <summary><b>خلاصه فارسی پروژه</b></summary>
 این پروژه یک سیستم «هوشمند جلوگیری از برخورد» برای دامپ‌تراک‌ها در معادن روباز است که در CARLA اجرا می‌شود. سیستم، ناحیه‌های خطر (زرد/قرمز) را به‌صورت پویا رسم می‌کند، فاصله و سرعت نسبی را با ادغام چند منبع برآورد و با فیلتر کالمن نرم می‌کند، و اندازه ناحیه‌ها را بر اساس شرایط آب‌وهوا تنظیم می‌کند. لاگ CSV، نمودار و ویدئوی دارای حاشیه‌نویسی ذخیره می‌شود.
 </details>
-```
