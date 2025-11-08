@@ -1,7 +1,7 @@
 # Real‑time Collision Avoidance Smart System (Open‑Pit Mining)
 
 <p align="center">
-  <img src="docs/media/hero_truck_banner.png" alt="Dump truck hazard zone" width="820"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Good%20frame/frame_1757527038_000595.png?raw=true" width="820"/>
 </p>
 
 <p align="center">
