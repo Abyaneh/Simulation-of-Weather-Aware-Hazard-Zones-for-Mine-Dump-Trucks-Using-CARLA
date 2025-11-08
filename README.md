@@ -23,6 +23,7 @@
 * [Architecture](#architecture)
 * [Repository Structure](#repository-structure)
 * [Quick Start](#quick-start)
+* [Notebooks](#notebooks)
 * [Controls & Shortcuts](#controls--shortcuts)
 * [Configuration](#configuration)
 * [Results & Media](#results--media)
@@ -163,6 +164,19 @@ python src/safety_ttc_eval.py
 
 ---
 
+## Notebooks
+
+**Training (Weather Classifier) — Open in Colab**
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](COLAB_TRAIN_URL)
+→ A notebook to train the ResNet‑18 weather classifier on four classes (SunnyDry, RainyWet, SnowyIcy, DustyDry). Exports `best.pt` for `weather_runtime.py`.
+
+**Runtime Demo (Optional) — Open in Colab**
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](COLAB_RUNTIME_URL)
+→ Lightweight demo: visualize hazard‑zone logic on sample frames and parse `risk_log.csv` (no CARLA server in Colab).
+
+> Replace `<COLAB_TRAIN_URL>` and `<COLAB_RUNTIME_URL>` with your notebook links. If your .ipynb files live in the repo, the Colab URL format is:
+> `https://colab.research.google.com/github/<USER>/<REPO>/blob/main/path/to/notebook.ipynb`
+
 ## Controls & Shortcuts
 
 * `q` – quit
@@ -201,6 +215,22 @@ Optional offline 2D-IPM: place `ipm_offline_coeffs.json` beside the scripts.
 
 ## Results & Media
 
+### Demo Video
+
+* ▶️ **Full presentation**: [Watch on YouTube](YOUTUBE_URL)
+  or [Google Drive](DRIVE_URL)
+  or direct MP4 in repo (use Git LFS): [`Images/Videos/demo_full_run.mp4`](Images/Videos/demo_full_run.mp4)
+
+> **Tip:** For large videos, enable Git LFS:
+>
+> ```bash
+> git lfs install
+> git lfs track "*.mp4"
+> git add .gitattributes
+> ```
+
+### Overlays by Weather
+
 <p align="center">
   <img src="Images/Different_Weather/SunnyDryMine_011755998776_000144_pred.jpg" alt="SunnyDry overlay" width="45%"/>
   <img src="Images/Different_Weather/RainyWetMine_011756115839_000042_pred.jpg" alt="RainyWet overlay" width="45%"/>
@@ -210,7 +240,7 @@ Optional offline 2D-IPM: place `ipm_offline_coeffs.json` beside the scripts.
   <img src="Images/Different_Weather/DustyDryMine_011756004580_000399_pred.jpg" alt="DustyDry overlay" width="45%"/>
 </p>
 
-**Charts collage**
+### Charts collage
 
 <p align="center">
   <img src="Images/Charts/charts_all_long.png" alt="Charts long panel" width="600"/>
@@ -239,6 +269,9 @@ Each run creates `out_speed/<timestamp>/`:
 * **Best Val Acc = 98.69% (epoch 30)**
 * **Test Acc = 98.31%** with per-class accuracies ≈98.2–98.4%.
 
+**Open in Colab**
+[![Train Classifier in Colab](https://colab.research.google.com/assets/colab-badge.svg)](COLAB_TRAIN_URL)
+
 **Model architecture & training (Colab)**
 
 * **Backbone:** `torchvision.models.resnet18`
@@ -251,11 +284,11 @@ Each run creates `out_speed/<timestamp>/`:
 **Plots**
 
 <p align="center">
-  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Plot%20and%20confusion%20matrix/Train.Valid_Loss.png" alt="Train vs Valid Loss & Validation Acc" width="49%"/>
-  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Plot%20and%20confusion%20matrix/Confusion%20Matrix.png" alt="Confusion Matrix & Per-class Acc (TEST)" width="49%"/>
+  <img src="Images/Plot%20and%20confusion%20matrix/Train.Valid_Loss.png" alt="Train vs Valid Loss & Validation Acc" width="49%"/>
+  <img src="Images/Plot%20and%20confusion%20matrix/Confusion%20Matrix.png" alt="Confusion Matrix & Per-class Acc (TEST)" width="49%"/>
 </p>
 
-**Reproduce (outline)**
+**Reproduce (outline)** (outline)**
 
 ```bash
 # dataset/{SunnyDry,RainyWet,SnowyIcy,DustyDry}/
@@ -321,6 +354,10 @@ MIT — see [LICENSE](LICENSE)
 * Friends who tested Mine_01 scenarios
 
 <details>
+<summary><b>خلاصه فارسی پروژه</b></summary>
+این پروژه یک سیستم «هوشمند جلوگیری از برخورد» برای دامپ‌تراک‌ها در معادن روباز است که در CARLA اجرا می‌شود. سیستم، ناحیه‌های خطر (زرد/قرمز) را به‌صورت پویا رسم می‌کند، فاصله و سرعت نسبی را با ادغام چند منبع برآورد و با فیلتر کالمن نرم می‌کند، و اندازه ناحیه‌ها را بر اساس شرایط آب‌وهوا تنظیم می‌کند. لاگ CSV، نمودار و ویدئوی دارای حاشیه‌نویسی ذخیره می‌شود.
+</details>
+
 <summary><b>خلاصه فارسی پروژه</b></summary>
 این پروژه یک سیستم «هوشمند جلوگیری از برخورد» برای دامپ‌تراک‌ها در معادن روباز است که در CARLA اجرا می‌شود. سیستم، ناحیه‌های خطر (زرد/قرمز) را به‌صورت پویا رسم می‌کند، فاصله و سرعت نسبی را با ادغام چند منبع برآورد و با فیلتر کالمن نرم می‌کند، و اندازه ناحیه‌ها را بر اساس شرایط آب‌وهوا تنظیم می‌کند. لاگ CSV، نمودار و ویدئوی دارای حاشیه‌نویسی ذخیره می‌شود.
 </details>
