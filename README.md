@@ -325,4 +325,4 @@ MIT — see [LICENSE](LICENSE)
 این پروژه یک سیستم «هوشمند جلوگیری از برخورد» برای دامپ‌تراک‌ها در معادن روباز است که در CARLA اجرا می‌شود. سیستم، ناحیه‌های خطر (زرد/قرمز) را به‌صورت پویا رسم می‌کند، فاصله و سرعت نسبی را با ادغام چند منبع برآورد و با فیلتر کالمن نرم می‌کند، و اندازه ناحیه‌ها را بر اساس شرایط آب‌وهوا تنظیم می‌کند. لاگ CSV، نمودار و ویدئوی دارای حاشیه‌نویسی ذخیره می‌شود.
 </details>
 
-> *Back to Top*: [▲](#Real-time-Collision-Avoidance-Smart-System-(Open-Pit-Mining))
+> *Back to Top*: [▲](#Real-time-Collision-Avoidance-Smart-System-Open-Pit-Mining)
