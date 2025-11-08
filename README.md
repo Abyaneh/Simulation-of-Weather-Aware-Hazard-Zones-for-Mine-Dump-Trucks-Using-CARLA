@@ -220,7 +220,7 @@ Optional offline 2D-IPM: place `ipm_offline_coeffs.json` beside the scripts.
 ### Demo Video
 
 * ▶️ **Full presentation**: [Watch on YouTube](YOUTUBE_URL)
-  or [Google Drive](DRIVE_URL)
+  or [Google Drive](https://drive.google.com/file/d/1nABBcypyROcT1jgQdzVmMRARRka2NKll/view?usp=drive_link)
   or direct MP4 in repo (use Git LFS): [`Images/Videos/demo_full_run.mp4`](Images/Videos/demo_full_run.mp4)
 
 > **Tip:** For large videos, enable Git LFS:
