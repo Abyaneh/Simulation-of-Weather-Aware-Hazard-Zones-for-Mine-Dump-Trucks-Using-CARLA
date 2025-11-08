@@ -29,11 +29,13 @@
 * [Results & Media](#results--media)
 * [Data & Logging](#data--logging)
 * [Road Weather Classifier](#road-weather-classifier)
+* [Dataset & Splits](#dataset--splits)
 * [FAQ](#faq)
-* [Citations & References](#citations--references)
-* [Contributing](#contributing)
-* [License](#license)
-* [Acknowledgements](#acknowledgements)
+
+- [Citations & References](#citations--references)
+- [Contributing](#contributing)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
 
 ---
 
@@ -167,11 +169,11 @@ python src/safety_ttc_eval.py
 ## Notebooks
 
 **Training (Weather Classifier) — Open in Colab**
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1_trueFPi26dT0AfolbYrgGdKtMiifyn4?authuser=3#scrollTo=T144LvrauEyK)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](COLAB_TRAIN_URL)
 → A notebook to train the ResNet‑18 weather classifier on four classes (SunnyDry, RainyWet, SnowyIcy, DustyDry). Exports `best.pt` for `weather_runtime.py`.
 
 **Runtime Demo (Optional) — Open in Colab**
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1DUlekbJCplkdsC7IawzCbixLMTazuSKN?authuser=2)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](COLAB_RUNTIME_URL)
 → Lightweight demo: visualize hazard‑zone logic on sample frames and parse `risk_log.csv` (no CARLA server in Colab).
 
 > Replace `<COLAB_TRAIN_URL>` and `<COLAB_RUNTIME_URL>` with your notebook links. If your .ipynb files live in the repo, the Colab URL format is:
@@ -270,7 +272,7 @@ Each run creates `out_speed/<timestamp>/`:
 * **Test Acc = 98.31%** with per-class accuracies ≈98.2–98.4%.
 
 **Open in Colab**
-[![Train Classifier in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1_trueFPi26dT0AfolbYrgGdKtMiifyn4?authuser=3#scrollTo=T144LvrauEyK)
+[![Train Classifier in Colab](https://colab.research.google.com/assets/colab-badge.svg)](COLAB_TRAIN_URL)
 
 **Model architecture & training (Colab)**
 
@@ -296,6 +298,41 @@ Each run creates `out_speed/<timestamp>/`:
 ```
 
 ---
+
+## Dataset & Splits
+
+Four-class road-weather dataset collected from **CARLA Mine_01**; class-balanced and split with **≈70/15/15** stratification.
+
+**Folder layout**
+
+```text
+dataset/
+  SunnyDry/
+  RainyWet/
+  SnowyIcy/
+  DustyDry/
+```
+
+**Counts**
+
+| Split       |  SunnyDry |  RainyWet |  SnowyIcy |  DustyDry |     Total |
+| ----------- | --------: | --------: | --------: | --------: | --------: |
+| Train       |     1,465 |     1,591 |     1,622 |     1,652 |     6,330 |
+| Valid       |       314 |       340 |       347 |       354 |     1,355 |
+| Test        |       315 |       342 |       349 |       354 |     1,360 |
+| **Overall** | **2,094** | **2,273** | **2,318** | **2,360** | **9,045** |
+
+> (2‑3) Four-class dataset statistics after 70/15/15 split.
+
+**Access the dataset**
+
+* 🔗 **Dataset ZIP**: [Download](DATASET_URL)
+* 🔗 **Mirror** (Kaggle/Drive): [Open](DATASET_MIRROR_URL)
+
+**Notes**
+
+* Prefer **external hosting** or **Git LFS** (avoid pushing raw images directly).
+* If your dataset root differs, update paths in the Colab notebook / local `train.py` accordingly.
 
 ## FAQ
 
@@ -353,10 +390,7 @@ MIT — see [LICENSE](LICENSE)
 * CARLA team & community
 * Friends who tested Mine_01 scenarios
 
-
 <details>
 <summary><b>خلاصه فارسی پروژه</b></summary>
 این پروژه یک سیستم «هوشمند جلوگیری از برخورد» برای دامپ‌تراک‌ها در معادن روباز است که در CARLA اجرا می‌شود. سیستم، ناحیه‌های خطر (زرد/قرمز) را به‌صورت پویا رسم می‌کند، فاصله و سرعت نسبی را با ادغام چند منبع برآورد و با فیلتر کالمن نرم می‌کند، و اندازه ناحیه‌ها را بر اساس شرایط آب‌وهوا تنظیم می‌کند. لاگ CSV، نمودار و ویدئوی دارای حاشیه‌نویسی ذخیره می‌شود.
 </details>
-
-> *Back to Top*: [▲](#Real-time-Collision-Avoidance-Smart-System-Open-Pit-Mining)
