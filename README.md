@@ -1,7 +1,7 @@
 # Real‑time Collision Avoidance Smart System (Open‑Pit Mining)
 
 <p align="center">
-  <img src="docs/media/hero_truck_banner.png" alt="Dump truck hazard zone" width="820"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Good%20frame/frame_1757527038_000595.png?raw=true" width="820"/>
 </p>
 
 <p align="center">
@@ -107,26 +107,19 @@ flowchart LR
 │   ├── weather_runtime.py         # CNN weather classifier (auto + manual)
 │   ├── data_collector.py          # Dataset utilities (optional)
 │   └── ipm_offline_coeffs.json    # (optional) offline IPM2D model
-├── Images/
-│   ├── Good frame/
-│   │   └── frame_*.png
-│   ├── Different_Weather/
-│   │   ├── SunnyDryMine_*.jpg
-│   │   ├── RainyWetMine_*.jpg
-│   │   ├── SnowyIcyMine_*.jpg
-│   │   └── DustyDryMine_*.jpg
-│   ├── Charts/
-│   │   └── charts_all_long.png
-│   └── Classifier/
-│       ├── train_valid_loss.png         # (rename from Train.Valid_Loss.png)
-│       └── confusion_matrix.png         # (rename from Confusion Matrix.png)
+├── docs/
+│   └── media/
+│       ├── SunnyDry_example.jpg
+│       ├── RainyWet_example.jpg
+│       ├── SnowyIcy_example.jpg
+│       ├── DustyDry_example.jpg
+│       ├── charts_all_long.png
+│       └── demo_full_run.mp4
 ├── out_speed/                     # Auto‑created runs (CSV/MP4/charts)
 ├── requirements.txt
 ├── LICENSE
 └── README.md
 ```
-
-> **Tip:** keep image paths relative (e.g., `Images/…`) so forks render correctly. If your files currently have spaces in their names (e.g., `Confusion Matrix.png`), prefer renaming to snake_case (`confusion_matrix.png`).
 
 > **Tip:** copy your provided images/videos into `docs/media/` and update the links below. Suggested mappings:
 >
@@ -224,18 +217,18 @@ Optional offline 2D‑IPM (for distance from y_bottom & box height): put `ipm_of
 ## Results & Media
 
 <p align="center">
-  <img src="docs/media/SunnyDry_example.jpg" alt="SunnyDry overlay" width="45%"/>
-  <img src="docs/media/RainyWet_example.jpg" alt="RainyWet overlay" width="45%"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/SunnyDryMine_011755998776_000144_pred.jpg?raw=true" alt="SunnyDry overlay" width="45%"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/RainyWetMine_011756115839_000042_pred.jpg?raw=true" alt="RainyWet overlay" width="45%"/>
 </p>
 <p align="center">
-  <img src="docs/media/SnowyIcy_example.jpg" alt="SnowyIcy overlay" width="45%"/>
-  <img src="docs/media/DustyDry_example.jpg" alt="DustyDry overlay" width="45%"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/SnowyIcyMine_011756115539_000236_pred.jpg?raw=true" alt="SnowyIcy overlay" width="45%"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/DustyDryMine_011756004580_000399_pred.jpg?raw=true"DustyDry overlay" width="45%"/>
 </p>
 
 **Charts collage** (auto‑saved at end of a run):
 
 <p align="center">
-  <img src="docs/media/charts_all_long.png" alt="Charts long" width="900"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Charts/charts_all_long.png" alt="Charts long" width="500"/>
 </p>
 
 **Full‑run demo** (presentation video):
@@ -265,33 +258,9 @@ Each run creates `out_speed/<timestamp>/` with:
 
 * **SunnyDry**, **RainyWet**, **SnowyIcy**, **DustyDry**
 
-In our internal tests on Mine_01 frames, the model achieved **98.69%** best **validation accuracy** (epoch 30) and **98.31%** **test accuracy** with near‑uniform per‑class results (~98.2–98.4%). The classifier is optional; you can also lock the class manually with keys `1..4`.
+In our internal tests on Mine_01 frames, the model achieved **~97–99%** validation accuracy and **~95–97%** test accuracy (class balance controlled). The classifier is optional; you can also lock the class manually with keys `1..4`.
 
 > Replace `weights_path` with your `best.pt`. When available, TTA and EMA smoothing are enabled for stability.
-
-### Model architecture & training (Colab)
-
-* **Backbone:** `torchvision.models.resnet18(weights=None or ImageNet)`
-* **Head:** replace final FC with `nn.Linear(512, 4)` for 4 weather classes
-* **Input:** 224×224 RGB, **normalize** with ImageNet stats
-* **Loss/Opt:** Cross‑Entropy, typical optimizer (e.g., AdamW/SGD), cosine or step LR; early stopping by valid acc
-* **Environment:** Google Colab GPU; PyTorch + Torchvision; mixed precision (optional)
-* **Splits:** train/valid/test (class‑balanced)
-
-### Plots (training & evaluation)
-
-<p align="center">
-  <img src="Images/Classifier/train_valid_loss.png" alt="Train vs Valid Loss & Validation Accuracy" width="49%"/>
-  <img src="Images/Classifier/confusion_matrix.png" alt="Confusion Matrix & Per‑class Accuracy (TEST)" width="49%"/>
-</p>
-
-### Quick reproduce (outline)
-
-```bash
-# 1) Put images under dataset/{SunnyDry,RainyWet,SnowyIcy,DustyDry}/
-# 2) Run the Colab notebook or a local train.py (not included here by default)
-# 3) Export weights as best.pt and set the path in weather_runtime.py
-```
 
 ---
 
