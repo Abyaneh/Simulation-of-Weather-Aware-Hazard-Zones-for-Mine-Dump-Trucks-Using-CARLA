@@ -222,7 +222,7 @@ Optional offline 2D‑IPM (for distance from y_bottom & box height): put `ipm_of
 </p>
 <p align="center">
   <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/SnowyIcyMine_011756115539_000236_pred.jpg?raw=true" alt="SnowyIcy overlay" width="45%"/>
-  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/DustyDryMine_011756004580_000399_pred.jpg?raw=true"DustyDry overlay" width="45%"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Different_Weather/DustyDryMine_011756004580_000399_pred.jpg?raw=true"alt="DustyDry overlay" width="45%"/>
 </p>
 
 **Charts collage** (auto‑saved at end of a run):
