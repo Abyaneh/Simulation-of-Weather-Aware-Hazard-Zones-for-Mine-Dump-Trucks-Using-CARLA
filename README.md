@@ -290,7 +290,7 @@ Each run creates `out_speed/<timestamp>/`:
   <img src="Images/Plot%20and%20confusion%20matrix/Confusion%20Matrix.png" alt="Confusion Matrix & Per-class Acc (TEST)" width="49%"/>
 </p>
 
-**Reproduce (outline)** (outline)**
+**Reproduce (outline)**
 
 ```bash
 # dataset/{SunnyDry,RainyWet,SnowyIcy,DustyDry}/
