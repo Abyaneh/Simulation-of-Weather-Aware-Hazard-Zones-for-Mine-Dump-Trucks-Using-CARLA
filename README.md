@@ -228,7 +228,7 @@ Optional offline 2D‑IPM (for distance from y_bottom & box height): put `ipm_of
 **Charts collage** (auto‑saved at end of a run):
 
 <p align="center">
-  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Charts/charts_all_long.png" alt="Charts long" width="900"/>
+  <img src="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Images/Charts/charts_all_long.png" alt="Charts long" width="500"/>
 </p>
 
 **Full‑run demo** (presentation video):
