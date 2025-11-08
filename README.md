@@ -31,6 +31,10 @@
 * [Road Weather Classifier](#road-weather-classifier)
 * [Dataset & Splits](#dataset--splits)
 * [FAQ](#faq)
+* [Citations & References](#citations--references)
+* [Contributing](#contributing)
+* [License](#license)
+* [Acknowledgements](#acknowledgements)
 
 - [Citations & References](#citations--references)
 - [Contributing](#contributing)
@@ -169,11 +173,11 @@ python src/safety_ttc_eval.py
 ## Notebooks
 
 **Training (Weather Classifier) — Open in Colab**
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1_trueFPi26dT0AfolbYrgGdKtMiifyn4?authuser=3#scrollTo=T144LvrauEyK)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](COLAB_TRAIN_URL)
 → A notebook to train the ResNet‑18 weather classifier on four classes (SunnyDry, RainyWet, SnowyIcy, DustyDry). Exports `best.pt` for `weather_runtime.py`.
 
 **Runtime Demo (Optional) — Open in Colab**
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1DUlekbJCplkdsC7IawzCbixLMTazuSKN?authuser=2)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](COLAB_RUNTIME_URL)
 → Lightweight demo: visualize hazard‑zone logic on sample frames and parse `risk_log.csv` (no CARLA server in Colab).
 
 > Replace `<COLAB_TRAIN_URL>` and `<COLAB_RUNTIME_URL>` with your notebook links. If your .ipynb files live in the repo, the Colab URL format is:
@@ -220,7 +224,7 @@ Optional offline 2D-IPM: place `ipm_offline_coeffs.json` beside the scripts.
 ### Demo Video
 
 * ▶️ **Full presentation**: [Watch on YouTube](YOUTUBE_URL)
-  or [Google Drive](https://drive.google.com/file/d/1nABBcypyROcT1jgQdzVmMRARRka2NKll/view?usp=drive_link)
+  or [Google Drive](DRIVE_URL)
   or direct MP4 in repo (use Git LFS): [`Images/Videos/demo_full_run.mp4`](Images/Videos/demo_full_run.mp4)
 
 > **Tip:** For large videos, enable Git LFS:
@@ -296,8 +300,6 @@ Each run creates `out_speed/<timestamp>/`:
 # dataset/{SunnyDry,RainyWet,SnowyIcy,DustyDry}/
 # train in Colab / local, export best.pt, set path in weather_runtime.py
 ```
-
----
 
 ## Dataset & Splits
 
@@ -389,6 +391,12 @@ MIT — see [LICENSE](LICENSE)
 * K. N. Toosi University of Technology (B.Sc. Project)
 * CARLA team & community
 * Friends who tested Mine_01 scenarios
+
+<details>
+<summary><b>خلاصه فارسی پروژه</b></summary>
+این پروژه یک سیستم «هوشمند جلوگیری از برخورد» برای دامپ‌تراک‌ها در معادن روباز است که در CARLA اجرا می‌شود. سیستم، ناحیه‌های خطر (زرد/قرمز) را به‌صورت پویا رسم می‌کند، فاصله و سرعت نسبی را با ادغام چند منبع برآورد و با فیلتر کالمن نرم می‌کند، و اندازه ناحیه‌ها را بر اساس شرایط آب‌وهوا تنظیم می‌کند. لاگ CSV، نمودار و ویدئوی دارای حاشیه‌نویسی ذخیره می‌شود.
+</details>
+
 
 <details>
 <summary><b>خلاصه فارسی پروژه</b></summary>
