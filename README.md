@@ -31,7 +31,6 @@
 * [Road Weather Classifier](#road-weather-classifier)
 * [Dataset & Splits](#dataset--splits)
 * [FAQ](#faq)
-* [Citations & References](#citations--references)
 * [Contributing](#contributing)
 * [License](#license)
 
@@ -345,21 +344,7 @@ dataset/
 
 ---
 
-## Citations & References
 
-* Dosovitskiy et al., **CARLA**, CoRL 2017
-* Paszke et al., **PyTorch**, NeurIPS 2019
-* OpenCV Documentation
-* TorchVision (ResNet-18)
-
-```bibtex
-@misc{MalekiAbyaneh2025RCASS,
-  title  = {Real-time Collision Avoidance Smart System for Dump Trucks in Open-Pit Mines},
-  author = {Mohammad Maleki Abyaneh},
-  year   = {2025},
-  note   = {GitHub repository}
-}
-```
 
 ---
 
