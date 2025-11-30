@@ -1,4 +1,4 @@
-# Real-time Collision Avoidance Smart System (Open-Pit Mining)
+# Simulation of a Deep Learning–Based Hazard-Zone Detection and Warning System for Open-Pit Mining Trucks under Varying Weather and Speed Conditions
 
 <p align="center">
   <img src="Images/Good%20frame/frame_1757527038_000595.png" width="820" alt="System preview frame"/>
