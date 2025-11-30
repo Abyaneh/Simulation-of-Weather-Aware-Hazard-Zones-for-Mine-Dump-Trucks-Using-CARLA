@@ -381,4 +381,5 @@ MIT — see [LICENSE](LICENSE)
 
 
 
-> *Back to Top*: [▲](#readme) 
+> *Back to Top*: [▲](#simulation-of-a-deep-learningbased-hazard-zone-detection-and-warning-system-for-open-pit-mining-trucks-under-varying-weather-and-speed-conditions)
+
