@@ -381,4 +381,4 @@ MIT — see [LICENSE](LICENSE)
 
 
 
-> *Back to Top*: [▲](#Real-time-Collision-Avoidance-Smart-System-Open-Pit-Mining)
+> *Back to Top*: [▲](#Simulation-of-a-Deep-Learning–Based-Hazard-Zone-Detection-and-Warning-System-for-Open-Pit Mining-Trucks-under-Varying-Weather-and-Speed-Conditions)
