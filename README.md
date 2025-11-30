@@ -316,7 +316,7 @@ dataset/
 | Test        |       315 |       342 |       349 |       354 |     1,360 |
 | **Overall** | **2,094** | **2,273** | **2,318** | **2,360** | **9,045** |
 
-> (2‑3) Four-class dataset statistics after 70/15/15 split.
+> Four-class dataset statistics after a stratified 70/15/15 split.
 
 **Access the dataset**
 
