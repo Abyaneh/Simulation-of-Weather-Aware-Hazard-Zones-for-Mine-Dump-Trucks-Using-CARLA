@@ -34,12 +34,8 @@
 * [Citations & References](#citations--references)
 * [Contributing](#contributing)
 * [License](#license)
-* [Acknowledgements](#acknowledgements)
 
-- [Citations & References](#citations--references)
-- [Contributing](#contributing)
-- [License](#license)
-- [Acknowledgements](#acknowledgements)
+
 
 ---
 
@@ -383,16 +379,6 @@ MIT — see [LICENSE](LICENSE)
 
 ---
 
-## Acknowledgements
-
-* K. N. Toosi University of Technology (B.Sc. Project)
-* CARLA team & community
-* Friends who tested Mine_01 scenarios
-
-<details>
-<summary><b>خلاصه فارسی پروژه</b></summary>
-این پروژه یک سیستم «هوشمند جلوگیری از برخورد» برای دامپ‌تراک‌ها در معادن روباز است که در CARLA اجرا می‌شود. سیستم، ناحیه‌های خطر (زرد/قرمز) را به‌صورت پویا رسم می‌کند، فاصله و سرعت نسبی را با ادغام چند منبع برآورد و با فیلتر کالمن نرم می‌کند، و اندازه ناحیه‌ها را بر اساس شرایط آب‌وهوا تنظیم می‌کند. لاگ CSV، نمودار و ویدئوی دارای حاشیه‌نویسی ذخیره می‌شود.
-</details>
 
 
 > *Back to Top*: [▲](#Real-time-Collision-Avoidance-Smart-System-Open-Pit-Mining)
