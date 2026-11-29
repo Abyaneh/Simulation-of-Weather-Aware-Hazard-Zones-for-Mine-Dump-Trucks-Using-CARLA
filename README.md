@@ -42,8 +42,7 @@
 
 This repository contains my B.Sc. capstone project **“Simulation of a Deep Learning–Based Hazard-Zone Detection and Warning System for Open-Pit Mining Trucks under Varying Weather and Speed Conditions.”** It runs in **CARLA 0.10.0 (UE5.5)** on the **Mine_01** map and renders **dynamic yellow/red safety zones** over the road, estimates **distance, relative speed, TTC, THW**, and adjusts the split between zones using a **weather-aware braking model**. The pipeline logs rich CSV data, records annotated videos and charts, and supports both **online** and **offline** IPM-based distance estimation.
 
-> **Why it matters:** mining trucks are heavy and blind-spotted. This system gives an on-screen “air-bag early warning” by fusing multiple distance sources, smoothing with a Kalman filter, and scaling hazard zones by friction (dry / wet / snowy-icy / dusty-dry).
-
+> **Why it matters:** Open-pit mining trucks have large blind spots and long stopping distances, making collision-risk assessment particularly important. This system provides adaptive visual collision warnings by combining multiple distance-estimation methods, applying Kalman filtering, and adjusting hazard zones according to vehicle speed and weather-dependent road friction (dry, wet, snowy/icy, and dusty/dry conditions).
 ---
 
 ## Key Features
