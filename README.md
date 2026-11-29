@@ -63,10 +63,10 @@ This repository contains my B.Sc. capstone project **“Simulation of a Deep Lea
 
   * Friction μ per class: SunnyDry, RainyWet, SnowyIcy, DustyDry.
   * Class from a lightweight CNN (PyTorch) via `WeatherRuntime` (auto + manual lock).
-* **Production-style Telemetry**
+* **Telemetry & Quantitative Analysis**
 
-  * **CSV logs** for every frame, **per-second summaries**, **Excel exports**.
-  * **Chart recorder** (distance/velocity/yaw multi-panes) + saved collages.
+  * **Per-frame CSV telemetry**, **per-second summaries**, and **Excel exports** for quantitative evaluation.
+  * **Multi-panel visualization and recording** of distance, velocity, and yaw, with saved chart collages.
 * **Usability**
 
   * Live HUD with sparkline tiles, **video recording** of the annotated preview, 4-click **ROI calibration** persisted to JSON/TXT.
@@ -249,7 +249,7 @@ Optional offline 2D-IPM: place `ipm_offline_coeffs.json` beside the scripts.
 
 Each run creates `out_speed/<timestamp>/`:
 
-* `risk_log.csv` — per-frame telemetry (time, weather, split ratio, box geometry, fused distances, KF states, TTC/THW, yaw, …)
+* `risk_log.csv` — per-frame telemetry for quantitative analysis, including timestamps, weather classification, hazard-zone split ratio, bounding-box geometry, fused distance estimates, Kalman filter states, TTC, THW, and yaw.
 * `weather_per_frame.csv`, `weather_per_second.csv`, `weather_summary.csv`
 * `charts/*.mp4`, `*_final.png`
 * `out_annotated.mp4`
